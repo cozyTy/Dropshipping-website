@@ -11,5 +11,6 @@ Copied into `.claude/skills/` so Claude Code loads them automatically in this pr
 | awesome-design-md | github.com/VoltAgent/awesome-design-md (SKILL.md wrapper added) |
 | watch | github.com/bradautomates/claude-video (v0.3.2; needs `ffmpeg` and `yt-dlp`) |
 | logo-design | github.com/kaankiziltug/logo-design-skill |
+| ponytail, ponytail-review, ponytail-audit, ponytail-debt, ponytail-gain, ponytail-help | github.com/DietrichGebert/ponytail (skills only; plugin hooks not included) |
 
 Each upstream project keeps its own licence.
