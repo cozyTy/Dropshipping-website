@@ -125,7 +125,14 @@ h2 em,h1 em{font-style:normal;font-weight:200;color:var(--accent)}
 .shape small{font:400 12px/1 var(--sans);color:var(--muted)}
 .shape[aria-checked="true"]{background:#fff;box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 6px 18px rgba(20,18,16,.10)}
 .shape:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.shape-note{margin:10px auto 0;max-width:40ch;font-size:15px;color:var(--muted)}
 .sw-name{margin-top:16px;font:300 26px/1 var(--serif);min-height:28px}
+/* promise */
+.promise{background:var(--paper);padding:90px 0 0}
+.promise__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;border-top:1px solid rgba(11,11,12,.12);padding-top:48px}
+.promise h3{font-size:22px;font-variation-settings:"opsz" 36}
+.promise p{color:var(--muted);margin-top:8px;font-size:16px;max-width:32ch}
+@media (max-width:860px){.promise__grid{grid-template-columns:1fr;gap:28px}.promise{padding-top:70px}}
 /* duo */
 .duo{background:var(--night);color:var(--cream);padding:140px 0}
 .duo__grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
@@ -228,10 +235,10 @@ footer{background:var(--night);color:rgba(237,235,230,.75);padding:80px 0 40px;f
 <section class="colours" id="colours">
  <div class="wrap">
   <h2 class="rise">Two shapes, four <em>colours</em>.</h2>
-  <p class="lede" style="margin-inline:auto">Pick any two for your duo. Mix shapes and colours as you like.</p>
+  <p class="lede" style="margin-inline:auto">Pick any two for your duo. Round comes in four colours, Wing in three.</p>
   <div class="shapes" role="radiogroup" aria-label="Mask shape">
-   <button class="shape" role="radio" aria-checked="true" data-shape="round">Round<small>Soft oval edge</small></button>
-   <button class="shape" role="radio" aria-checked="false" data-shape="long">Wing<small>Tapered sides</small></button>
+   <button class="shape" role="radio" aria-checked="true" data-shape="round">Round<small>Lash-safe cups</small></button>
+   <button class="shape" role="radio" aria-checked="false" data-shape="long">Wing<small>Slimmer sides</small></button>
   </div>
   <div class="stage"><img id="stage" src="img/mask-douro-round.webp" width="740" height="330" alt="Round sleep mask in Douro" loading="lazy"></div>
   <ul class="swatches" aria-label="Mask colour">
@@ -241,6 +248,7 @@ footer{background:var(--night);color:rgba(237,235,230,.75);padding:80px 0 40px;f
    <li><button class="sw" style="--c:#C98A98" aria-pressed="false" data-c="pink" data-name="Rose"><span class="sr">Rose</span></button></li>
   </ul>
   <p class="sw-name" id="swname" aria-live="polite">Round · Douro</p>
+  <p class="shape-note" id="shapenote" hidden>For lash extensions or a lash lift, choose Round. The 20 mm cups are confirmed on that shape.</p>
  </div>
 </section>
 
@@ -251,7 +259,7 @@ footer{background:var(--night);color:rgba(237,235,230,.75);padding:80px 0 40px;f
    <h2 class="rise">The duo. <em>One for home, one for away.</em></h2>
    <p class="price">€34.95 <small>incl. VAT, two masks</small></p>
    <ul class="incl">
-    <li>Two contoured masks in the shapes and colours you choose</li>
+    <li>Two contoured masks, in the shapes and colours you choose</li>
     <li>Adjustable elastic strap</li>
     <li>Delivered in Belgium in 8–12 working days</li>
     <li>14 days to change your mind after delivery</li>
@@ -261,11 +269,18 @@ footer{background:var(--night);color:rgba(237,235,230,.75);padding:80px 0 40px;f
  </div>
 </section>
 
+<section class="promise" aria-label="Our promises">
+ <div class="wrap promise__grid">
+  <div><h3>14 days to change your mind</h3><p>Send it back within 14 days of delivery, as EU law allows.</p></div>
+  <div><h3>A small shop in Ghent</h3><p>Maison Mellow is run from Ghent, Belgium. Questions reach a real person.</p></div>
+  <div><h3>Only real reviews</h3><p>We'll show customer reviews once real customers write them. Never bought, never made up.</p></div>
+ </div>
+</section>
 <section class="faq" id="faq">
  <div class="wrap faq__grid">
   <h2 class="rise">Questions before you <em>sleep</em> on it.</h2>
   <div>
-   <details><summary>Will it press on my lash extensions?</summary><p>The cups are 20 mm deep, so the fabric rests on your brow and cheekbones, not on your lashes.</p></details>
+   <details><summary>Will it press on my lash extensions?</summary><p>Choose the Round shape. Its cups are 20 mm deep, so the fabric rests on your brow and cheekbones, not on your lashes.</p></details>
    <details><summary>How long does delivery take?</summary><p>8 to 12 working days to Belgium. Every order gets a tracking link by email.</p></details>
    <details><summary>Can I return it?</summary><p>Yes. You have 14 days after delivery to change your mind under EU law. Write to us and we send the return details.</p></details>
    <details><summary>Is it a medical product?</summary><p>No. It is a sleep mask that blocks light. If you have trouble sleeping, talk to your doctor.</p></details>
@@ -305,7 +320,11 @@ const stage=document.getElementById('stage'),nm=document.getElementById('swname'
 let pick={shape:'round',c:'douro',name:'Douro'};
 const show=()=>{stage.classList.add('swap');setTimeout(()=>{const sh=pick.shape==='round'?'Round':'Wing';stage.src=`img/mask-${pick.c}-${pick.shape}.webp`;stage.alt=`${sh} sleep mask in ${pick.name}`;nm.textContent=`${sh} · ${pick.name}`;stage.classList.remove('swap')},300)};
 document.querySelectorAll('.sw').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.sw').forEach(x=>x.setAttribute('aria-pressed',x===b));pick.c=b.dataset.c;pick.name=b.dataset.name;show()}));
-document.querySelectorAll('.shape').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.shape').forEach(x=>x.setAttribute('aria-checked',x===b));pick.shape=b.dataset.shape;show()}));
+document.querySelectorAll('.shape').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.shape').forEach(x=>x.setAttribute('aria-checked',x===b));pick.shape=b.dataset.shape;
+ const blk=document.querySelector('.sw[data-c="black"]'),wing=pick.shape==='long';
+ blk.disabled=wing;blk.closest('li').hidden=wing;
+ if(wing&&pick.c==='black'){const d=document.querySelector('.sw[data-c="douro"]');document.querySelectorAll('.sw').forEach(x=>x.setAttribute('aria-pressed',x===d));pick.c='douro';pick.name='Douro'}
+ document.getElementById('shapenote').hidden=!wing;show()}));
 // preload the other shape so switching is instant
 ['douro','black','camel','pink'].forEach(c=>['round','long'].forEach(s=>{const i=new Image();i.src=`img/mask-${c}-${s}.webp`}));
 document.getElementById('y').textContent=new Date().getFullYear();
