@@ -149,6 +149,8 @@ h2 em,h1 em{font-style:normal;font-weight:200;color:var(--accent)}
 .pack b{font:400 22px/1 var(--serif)}
 .pack[aria-checked="true"]{border-color:var(--cream);background:rgba(255,255,255,.09)}
 .pack:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
+.vat{margin-top:12px;font-size:14px;color:rgba(237,235,230,.6)}
+.duo__sub{font:300 26px/1.25 var(--serif);color:rgba(237,235,230,.72);margin-top:12px}
 .incl{list-style:none;padding:0;margin:28px 0 36px;display:grid;gap:12px}
 .incl li{padding-left:28px;position:relative;color:rgba(237,235,230,.85)}
 .incl li::before{content:"";position:absolute;left:0;top:.7em;width:14px;height:1px;background:var(--gold)}
@@ -219,7 +221,6 @@ footer{background:var(--night);color:rgba(237,235,230,.75);padding:80px 0 40px;f
   </div>
   <div class="hero__img"><div class="hero__glow"></div><div class="moonrise" aria-hidden="true"></div><div class="float" id="float"><img src="img/mask-douro-round.webp" width="740" height="330" alt="Maison Mellow contoured sleep mask in Douro, a deep wine red"></div></div>
  </div>
- <a class="scroll-hint" href="#cups">SCROLL</a>
 </section>
 
 <div class="band" aria-hidden="true"><div class="band__track"><span>20 mm deep eye cups</span><span>Room for your lashes</span><span>Two shapes · four colours</span><span>Duo of two masks · €34.95</span><span>Delivered in Belgium</span><span>14 days to change your mind</span><span>20 mm deep eye cups</span><span>Room for your lashes</span><span>Two shapes · four colours</span><span>Duo of two masks · €34.95</span><span>Delivered in Belgium</span><span>14 days to change your mind</span></div></div>
@@ -227,7 +228,7 @@ footer{background:var(--night);color:rgba(237,235,230,.75);padding:80px 0 40px;f
  <div class="wrap cups__grid">
   <div class="cups__photo"><img src="img/cups-20mm.jpg" width="800" height="800" alt="Inside of the mask, showing the two moulded eye cups 20 mm deep" loading="lazy"></div>
   <div>
-   <h2 class="rise">Eye cups that sit <em>around</em> your eyes.</h2>
+   <h2 class="rise">Eye cups that sit around your eyes.</h2>
    <p class="lede">A flat mask lies on your eyelids. This one is moulded, so the fabric touches your brow and cheeks instead.</p>
    <ol class="steps">
     <li class="step"><h3>20 mm deep cups</h3><p>Room to blink with the mask on. Your eyelids and lashes never carry the weight.</p></li>
@@ -240,7 +241,7 @@ footer{background:var(--night);color:rgba(237,235,230,.75);padding:80px 0 40px;f
 
 <section class="colours" id="colours">
  <div class="wrap">
-  <h2 class="rise">Two shapes, four <em>colours</em>.</h2>
+  <h2 class="rise">Two shapes, four colours.</h2>
   <p class="lede" style="margin-inline:auto">Pick any two for your duo. Round comes in four colours, Wing in three.</p>
   <div class="shapes" role="radiogroup" aria-label="Mask shape">
    <button class="shape" role="radio" aria-checked="true" data-shape="round">Round<small>Lash-safe cups</small></button>
@@ -262,12 +263,13 @@ footer{background:var(--night);color:rgba(237,235,230,.75);padding:80px 0 40px;f
  <div class="wrap duo__grid">
   <div class="duo__pair" aria-hidden="true"><img src="img/mask-douro-round.webp" alt="" loading="lazy"><img src="img/mask-black-round.webp" alt="" loading="lazy"></div>
   <div class="glass">
-   <h2 class="rise">The duo. <em>One for home, one for away.</em></h2>
+   <h2 class="rise" data-letters>The duo.</h2>
+   <p class="duo__sub">One for home, one for away.</p>
    <div class="packs" role="radiogroup" aria-label="Choose how many masks">
     <button class="pack" role="radio" aria-checked="true" data-pack="duo"><span>Duo<small>Two masks · save €10.95</small></span><b>€34.95</b></button>
     <button class="pack" role="radio" aria-checked="false" data-pack="single"><span>Single<small>One mask</small></span><b>€22.95</b></button>
    </div>
-   <p class="price" id="price">€34.95 <small id="pricenote">incl. VAT, two masks</small></p>
+   <p class="vat" id="pricenote">Prices include VAT.</p>
    <ul class="incl">
     <li id="incl1">Two contoured masks, in the shapes and colours you choose</li>
     <li>Adjustable elastic strap</li>
@@ -288,7 +290,7 @@ footer{background:var(--night);color:rgba(237,235,230,.75);padding:80px 0 40px;f
 </section>
 <section class="faq" id="faq">
  <div class="wrap faq__grid">
-  <h2 class="rise">Questions before you <em>sleep</em> on it.</h2>
+  <h2 class="rise">Questions before you sleep on it.</h2>
   <div>
    <details><summary>Will it press on my lash extensions?</summary><p>Choose the Round shape. Its cups are 20 mm deep, so the fabric rests on your brow and cheekbones, not on your lashes.</p></details>
    <details><summary>How long does delivery take?</summary><p>8 to 12 working days to Belgium. Every order gets a tracking link by email.</p></details>
@@ -339,7 +341,7 @@ document.querySelectorAll('.shape').forEach(b=>b.addEventListener('click',()=>{d
 ['douro','black','camel','pink'].forEach(c=>['round','long'].forEach(s=>{const i=new Image();i.src=`img/mask-${c}-${s}.webp`}));
 document.getElementById('y').textContent=new Date().getFullYear();
 // h2: split into letters (words kept whole) and reveal once
-document.querySelectorAll('h2.rise').forEach(h=>{h.classList.replace('rise','split');let c=0;const walk=n=>[...n.childNodes].forEach(k=>{if(k.nodeType===3){const f=document.createDocumentFragment();k.textContent.split(/(\s+)/).forEach(t=>{if(!t.trim()){f.append(t);return}const wd=document.createElement('span');wd.className='wd';[...t].forEach(ch=>{const s=document.createElement('span');s.className='ch';s.style.setProperty('--c',c++);s.textContent=ch;wd.append(s)});f.append(wd)});k.replaceWith(f)}else walk(k)});walk(h);h.setAttribute('aria-label',h.textContent);io2.observe(h)});
+document.querySelectorAll('h2[data-letters]').forEach(h=>{h.classList.replace('rise','split');let c=0;const walk=n=>[...n.childNodes].forEach(k=>{if(k.nodeType===3){const f=document.createDocumentFragment();k.textContent.split(/(\s+)/).forEach(t=>{if(!t.trim()){f.append(t);return}const wd=document.createElement('span');wd.className='wd';[...t].forEach(ch=>{const s=document.createElement('span');s.className='ch';s.style.setProperty('--c',c++);s.textContent=ch;wd.append(s)});f.append(wd)});k.replaceWith(f)}else walk(k)});walk(h);h.setAttribute('aria-label',h.textContent);io2.observe(h)});
 // hero mask follows the pointer a little (desktop, motion allowed)
 const fl=document.getElementById('float');
 if(matchMedia('(pointer:fine) and (prefers-reduced-motion:no-preference)').matches){addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;fl.style.transform=`translate(${x*-24}px,${y*-16}px)`},{passive:true})}
@@ -358,7 +360,7 @@ if(matchMedia('(pointer:fine) and (prefers-reduced-motion:no-preference)').match
 const P={duo:['€34.95','incl. VAT, two masks','Two contoured masks, in the shapes and colours you choose','Order the duo'],
  single:['€22.95','incl. VAT, one mask','One contoured mask, in the shape and colour you choose','Order one mask']};
 document.querySelectorAll('.pack').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.pack').forEach(x=>x.setAttribute('aria-checked',x===b));
- const v=P[b.dataset.pack];document.getElementById('price').firstChild.nodeValue=v[0]+' ';document.getElementById('pricenote').textContent=v[1];document.getElementById('incl1').textContent=v[2];document.getElementById('buytxt').textContent=v[3]}));
+ const v=P[b.dataset.pack];document.getElementById('incl1').textContent=v[2];document.getElementById('buytxt').textContent=v[3]}));
 </script>
 </body>
 </html>
