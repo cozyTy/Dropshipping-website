@@ -143,6 +143,12 @@ h2 em,h1 em{font-style:normal;font-weight:200;color:var(--accent)}
 .duo__pair:hover img:first-child{transform:rotate(-10deg) translateY(-6px)}
 .duo__pair:hover img:last-child{transform:rotate(8deg) translateY(6px)}
 .price{font:300 64px/1 var(--serif);margin-top:26px}.price small{font:400 16px var(--sans);color:rgba(237,235,230,.65);margin-left:10px}
+.packs{display:grid;gap:10px;margin-top:28px}
+.pack{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;padding:12px 18px;border-radius:16px;border:1px solid rgba(237,235,230,.18);background:rgba(255,255,255,.03);color:var(--cream);font:600 17px/1.2 var(--sans);text-align:left;cursor:pointer;transition:border-color .3s,background .3s}
+.pack span{display:flex;flex-direction:column;gap:4px}.pack small{font:400 13px/1 var(--sans);color:rgba(237,235,230,.65)}
+.pack b{font:400 22px/1 var(--serif)}
+.pack[aria-checked="true"]{border-color:var(--cream);background:rgba(255,255,255,.09)}
+.pack:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
 .incl{list-style:none;padding:0;margin:28px 0 36px;display:grid;gap:12px}
 .incl li{padding-left:28px;position:relative;color:rgba(237,235,230,.85)}
 .incl li::before{content:"";position:absolute;left:0;top:.7em;width:14px;height:1px;background:var(--gold)}
@@ -257,14 +263,18 @@ footer{background:var(--night);color:rgba(237,235,230,.75);padding:80px 0 40px;f
   <div class="duo__pair" aria-hidden="true"><img src="img/mask-douro-round.webp" alt="" loading="lazy"><img src="img/mask-black-round.webp" alt="" loading="lazy"></div>
   <div class="glass">
    <h2 class="rise">The duo. <em>One for home, one for away.</em></h2>
-   <p class="price">€34.95 <small>incl. VAT, two masks</small></p>
+   <div class="packs" role="radiogroup" aria-label="Choose how many masks">
+    <button class="pack" role="radio" aria-checked="true" data-pack="duo"><span>Duo<small>Two masks · save €10.95</small></span><b>€34.95</b></button>
+    <button class="pack" role="radio" aria-checked="false" data-pack="single"><span>Single<small>One mask</small></span><b>€22.95</b></button>
+   </div>
+   <p class="price" id="price">€34.95 <small id="pricenote">incl. VAT, two masks</small></p>
    <ul class="incl">
-    <li>Two contoured masks, in the shapes and colours you choose</li>
+    <li id="incl1">Two contoured masks, in the shapes and colours you choose</li>
     <li>Adjustable elastic strap</li>
     <li>Delivered in Belgium in 8–12 working days</li>
     <li>14 days to change your mind after delivery</li>
    </ul>
-   <a class="btn btn--light" href="#duo" id="buy">Order the duo <span class="arr" aria-hidden="true">→</span></a>
+   <a class="btn btn--light" href="#duo" id="buy"><span id="buytxt">Order the duo</span> <span class="arr" aria-hidden="true">→</span></a>
   </div>
  </div>
 </section>
@@ -343,6 +353,12 @@ if(matchMedia('(pointer:fine) and (prefers-reduced-motion:no-preference)').match
  };
  if(document.readyState==='complete')setTimeout(go,200);else addEventListener('load',()=>setTimeout(go,200));
 })();
+
+// Duo / single choice
+const P={duo:['€34.95','incl. VAT, two masks','Two contoured masks, in the shapes and colours you choose','Order the duo'],
+ single:['€22.95','incl. VAT, one mask','One contoured mask, in the shape and colour you choose','Order one mask']};
+document.querySelectorAll('.pack').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.pack').forEach(x=>x.setAttribute('aria-checked',x===b));
+ const v=P[b.dataset.pack];document.getElementById('price').firstChild.nodeValue=v[0]+' ';document.getElementById('pricenote').textContent=v[1];document.getElementById('incl1').textContent=v[2];document.getElementById('buytxt').textContent=v[3]}));
 </script>
 </body>
 </html>
