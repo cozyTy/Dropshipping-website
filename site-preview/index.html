@@ -83,8 +83,8 @@ h2 em,h1 em{font-style:italic;color:var(--gold)}
 .step p{color:var(--muted);margin-top:10px;max-width:38ch}
 /* colours */
 .colours{background:var(--cream);padding:140px 0;text-align:center}
-.stage{height:min(46vw,420px);display:grid;place-items:center;margin:50px auto 10px;max-width:760px}
-.stage img{max-height:100%;width:auto;filter:drop-shadow(0 30px 40px rgba(43,26,38,.25));transition:opacity .45s,transform .6s var(--ease)}
+.stage{width:100%;max-width:760px;aspect-ratio:704/308;margin:50px auto 10px}
+.stage img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 30px 40px rgba(43,26,38,.25));transition:opacity .45s,transform .6s var(--ease)}
 .stage img.swap{opacity:0;transform:translateY(12px) scale(.97)}
 .swatches{display:flex;justify-content:center;gap:18px;list-style:none;padding:0;margin-top:20px}
 .sw{width:52px;height:52px;border-radius:50%;border:2px solid transparent;background:var(--c);cursor:pointer;outline-offset:4px;box-shadow:inset 0 0 0 4px var(--cream);transition:transform .25s var(--ease),border-color .25s}
