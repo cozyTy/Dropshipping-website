@@ -15,16 +15,16 @@ def mark(cx, cy, d, col):
     k = d / 216  # circle r=108 -> diameter 216 units
     return f'<path fill-rule="evenodd" fill="{col}" transform="translate({f(cx)} {f(cy)}) scale({k:.5f}) translate(-128 -128)" d="{moon()}"/>'
 W, H = 85, 55
-front = (f'<rect x="{-B}" y="{-B}" width="{W+2*B}" height="{H+2*B}" fill="{NAVY}"/>' + mark(W/2, 21, 20, CREAM)
+front = (f'<rect x="{-B}" y="{-B}" width="{W+2*B}" height="{H+2*B}" fill="{PLUM}"/>' + mark(W/2, 21, 20, CREAM)
          + txt("Maison Mellow", SERIF, 8.2, W/2, 41, CREAM, 0.03))
 back = (f'<rect x="{-B}" y="{-B}" width="{W+2*B}" height="{H+2*B}" fill="{CREAM}"/>'
-        + txt("Thank you", SERIF, 7.5, W/2, 17, NAVY, 0.02)
+        + txt("Thank you", SERIF, 7.5, W/2, 17, PLUM, 0.02)
         + txt("DANK JE  ·  MERCI  ·  DANKE", SANS, 2.4, W/2, 24.5, GOLD, 0.25)
-        + txt("Sleep, softly.", SERIF, 4.6, W/2, 34, NAVY, 0.02)
-        + txt("maisonmellow.co", SANS, 2.6, W/2, 46, NAVY, 0.18))
+        + txt("Sleep, softly.", SERIF, 4.6, W/2, 34, PLUM, 0.02)
+        + txt("maisonmellow.co", SANS, 2.6, W/2, 46, PLUM, 0.18))
 write("insert-card-front.svg", doc(W, H, front, "Maison Mellow insert card front"))
 write("insert-card-back.svg", doc(W, H, back, "Maison Mellow insert card back"))
 D = 40
-stk = (f'<circle cx="{D/2}" cy="{D/2}" r="{D/2+B}" fill="{NAVY}"/>' + mark(D/2, 16.5, 17, CREAM)
+stk = (f'<circle cx="{D/2}" cy="{D/2}" r="{D/2+B}" fill="{PLUM}"/>' + mark(D/2, 16.5, 17, CREAM)
        + txt("MAISON MELLOW", SANS, 2.6, D/2, 31.5, CREAM, 0.3))
 write("pouch-sticker-40mm.svg", doc(D, D, stk, "Maison Mellow pouch sticker"))

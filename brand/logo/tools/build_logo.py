@@ -7,7 +7,7 @@ from fontTools.pens.transformPen import TransformPen
 
 OUT = pathlib.Path(sys.argv[1]); OUT.mkdir(parents=True, exist_ok=True)
 SERIF, SANS = sys.argv[2], sys.argv[3]
-NAVY, CREAM, GOLD = "#1E2A47", "#F3ECE1", "#B8925A"
+PLUM, CREAM, GOLD = "#4A2C40", "#F3ECE1", "#B8925A"
 
 def f(v): return f"{v:.2f}".rstrip("0").rstrip(".")
 
@@ -68,7 +68,7 @@ def svg(vb, body, title="Maison Mellow logo"):
 def write(name, content): (OUT / name).write_text(content); print("wrote", name)
 
 m, ms = moon(), moon(True)
-for tag, col in [("", "#000"), ("-navy", NAVY), ("-cream", CREAM)]:
+for tag, col in [("", "#000"), ("-plum", PLUM), ("-cream", CREAM)]:
     write(f"symbol{tag}.svg", svg("0 0 256 256", f'<path fill-rule="evenodd" fill="{col}" d="{m}"/>'))
 write("symbol-small.svg", svg("0 0 256 256", f'<path fill-rule="evenodd" fill="#000" d="{ms}"/>'))
 
@@ -96,5 +96,5 @@ def lockups(col, suffix):
     # Wordmark only
     write(f"wordmark{suffix}.svg", svg(f"-4 {f(-cap-8)} {f(ww+8)} {f(cap+40)}",
           f'<path fill="{col}" d="{word}"/>'))
-for col, suf in [("#000", ""), (NAVY, "-navy"), (CREAM, "-cream")]:
+for col, suf in [("#000", ""), (PLUM, "-plum"), (CREAM, "-cream")]:
     lockups(col, suf)
