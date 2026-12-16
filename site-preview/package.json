@@ -2,7 +2,7 @@
   "name": "maison-mellow-preview",
   "private": true,
   "scripts": {
-    "build": "esbuild src/hero-gradient.js src/liquid-logo.js --bundle --minify --format=esm --splitting --outdir=js"
+    "build": "esbuild src/hero-gradient.js --bundle --minify --format=esm --outdir=js"
   },
   "devDependencies": {
     "esbuild": "^0.25.12"

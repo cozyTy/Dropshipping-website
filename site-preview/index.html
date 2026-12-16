@@ -28,38 +28,35 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;font-variation-settings:"opsz"
 h3{font-variation-settings:"opsz" 48}
 h2{font-size:clamp(40px,5.4vw,76px)}
 h2 em,h1 em{font-style:normal;font-weight:200;color:var(--accent)}
-.hero,.duo,.band,footer{--accent:#C9CDD3}
+.duo,.band,footer{--accent:#C9CDD3}
 .lede{font-size:19px;max-width:34ch;color:var(--muted);margin-top:20px}
 /* buttons */
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 26px;border-radius:999px;font:600 15px/1 var(--sans);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .25s var(--ease),background .25s,color .25s}
 .btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(0) scale(.98)}
 .btn--light{background:var(--cream);color:var(--night)}.btn--light:hover{background:#fff}
 .btn--line{border-color:rgba(237,235,230,.4);color:var(--cream)}.btn--line:hover{border-color:var(--cream)}
-.btn--dark{background:var(--plum);color:var(--cream)}.btn--dark:hover{background:var(--night)}
+.btn--dark{background:var(--night);color:var(--cream)}.btn--dark:hover{background:#2A2A2E}
+.btn--line-ink{border-color:rgba(11,11,12,.25);color:var(--ink)}.btn--line-ink:hover{border-color:var(--ink)}
 .btn .arr{transition:transform .25s var(--ease)}.btn:hover .arr{transform:translateX(4px)}
 /* nav */
 .nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .4s,color .4s}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
-.nav__logo{display:flex;align-items:center;gap:12px;text-decoration:none;font:400 21px/1 var(--serif);letter-spacing:-.01em;color:var(--cream)}
+.nav__logo{display:flex;align-items:center;gap:12px;text-decoration:none;font:400 21px/1 var(--serif);letter-spacing:-.01em;color:var(--ink)}
 .nav__logo img{width:30px;height:30px}
 .nav__links{display:flex;gap:32px;align-items:center;list-style:none;padding:0}
-.nav__links a{text-decoration:none;color:var(--cream);font-size:15px;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .3s var(--ease)}
+.nav__links a{text-decoration:none;color:var(--ink);font-size:15px;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .3s var(--ease)}
 .nav__links a:hover{background-size:100% 1px}
-.nav__links a.btn{background:var(--cream);color:var(--night);padding:0 22px;min-height:44px;white-space:nowrap}.nav__links a.btn:hover{background:#fff}
+.nav__links a.btn{background:var(--night);color:var(--cream);padding:0 22px;min-height:44px;white-space:nowrap}.nav__links a.btn:hover{background:#2A2A2E}
 .nav.is-solid{background:rgba(11,11,12,.92);backdrop-filter:blur(10px)}
-/* hero: live gradient + liquid metal seal */
-.hero__bg{position:absolute;inset:0;z-index:-3;background:radial-gradient(90% 70% at 75% 40%,#2A2D33,transparent 70%),var(--night)}
+/* hero: slow dawn gradient */
+.hero__bg{position:absolute;inset:0;z-index:-3;background:radial-gradient(70% 60% at 78% 38%,#E3E5E8,transparent 70%),radial-gradient(60% 50% at 10% 90%,#F1E7DF,transparent 70%),var(--paper)}
 .hero__bg canvas{opacity:0;transition:opacity 2.4s}.hero__bg.is-live canvas{opacity:1}
-.seal{position:relative;width:104px;height:104px;margin-bottom:30px}
-.seal .moon{width:100%;height:100%;margin:0;transition:opacity 1s}
-.seal canvas{position:absolute;inset:0;width:100%!important;height:100%!important;opacity:0;transition:opacity 1.2s}
-.seal.is-metal canvas{opacity:1}.seal.is-metal .moon{opacity:0}
 /* liquid glass nav: live blur of whatever is behind it */
 .nav.is-solid{background:transparent;backdrop-filter:none}
 .nav.is-solid .wrap{height:64px;margin-top:12px;max-width:min(1200px,calc(100% - 24px));padding:0 10px 0 22px;border-radius:999px;
- background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03)) ,rgba(14,14,16,.55);
+ background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.45)),rgba(245,243,239,.4);
  -webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);
- border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(0,0,0,.4),0 20px 40px rgba(0,0,0,.35)}
+ border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(11,11,12,.06),0 18px 40px rgba(20,18,16,.14)}
 @media (max-width:560px){.nav.is-solid .nav__logo{font-size:17px;gap:8px}.nav.is-solid .nav__logo img{width:24px;height:24px}.nav.is-solid .wrap{padding:0 6px 0 14px}.nav.is-solid .nav__links a.btn{padding:0 14px;min-height:40px;font-size:14px}}
 .nav .wrap{transition:height .5s var(--ease),margin .5s var(--ease),background .5s,border-color .5s,box-shadow .5s}
 /* glass price card */
@@ -69,8 +66,8 @@ h2 em,h1 em{font-style:normal;font-weight:200;color:var(--accent)}
 .duo{position:relative;isolation:isolate;overflow:hidden}
 .duo::before{content:"";position:absolute;z-index:-1;width:520px;height:520px;right:6%;top:18%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d9dbde,#6f747c 55%,transparent 72%);filter:blur(40px);opacity:.35}
 /* hero */
-.hero{isolation:isolate;min-height:100svh;background:var(--night);color:var(--cream);display:grid;place-items:center;position:relative;overflow:hidden;padding:120px 0 60px}
-.stars{position:absolute;inset:0;pointer-events:none}
+.hero{isolation:isolate;min-height:100svh;background:var(--paper);color:var(--ink);--gold:#5C5C61;display:grid;place-items:center;position:relative;overflow:hidden;padding:120px 0 60px}
+.stars{display:none}
 .stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:var(--cream);opacity:.0;animation:twinkle 6s infinite ease-in-out}
 @keyframes twinkle{0%,100%{opacity:0}50%{opacity:.55}}
 .hero__grid{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
@@ -82,18 +79,18 @@ h2 em,h1 em{font-style:normal;font-weight:200;color:var(--accent)}
 .hero h1{font-size:clamp(46px,6.2vw,92px)}
 .blur-in .w{display:inline-block;opacity:0;filter:blur(14px);transform:translateY(.15em);animation:unblur 1.1s var(--ease) forwards;animation-delay:calc(.9s + var(--i) * .09s)}
 @keyframes unblur{to{opacity:1;filter:blur(0);transform:none}}
-.hero__sub{font-size:19px;max-width:40ch;color:rgba(237,235,230,.78);margin-top:26px;opacity:0;animation:fade 1s 1.9s forwards}
+.hero__sub{font-size:19px;max-width:40ch;color:var(--muted);margin-top:26px;opacity:0;animation:fade 1s 1.9s forwards}
 .hero__fact{margin-top:22px;font-size:15px;letter-spacing:.04em;color:var(--gold);opacity:0;animation:fade 1s 2.1s forwards}
 .hero__cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px;opacity:0;animation:fade 1s 2.3s forwards}
 @keyframes fade{to{opacity:1}}
 .hero__img{position:relative;opacity:0;animation:fade 1.6s 1.2s forwards}
-.hero__img img{width:100%;filter:drop-shadow(0 40px 60px rgba(0,0,0,.45));animation:float 7s ease-in-out infinite}
+.hero__img img{width:100%;height:auto;filter:drop-shadow(0 40px 60px rgba(0,0,0,.45));animation:float 7s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-14px) rotate(1deg)}}
-.hero__glow{position:absolute;inset:10% 5%;border-radius:50%;background:#2A2D33;filter:blur(80px);opacity:.55;z-index:-2}
-.moonrise{position:absolute;left:50%;top:50%;width:min(34vw,440px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 36% 32%,#FAFAF8,#D9DBDE 62%,#B9BDC3);box-shadow:0 0 140px 20px rgba(220,224,230,.10),0 0 0 22px rgba(237,235,230,.03),0 0 0 23px rgba(237,235,230,.16);translate:-50% -50%;z-index:-1;animation:moonup 2.4s .4s var(--ease) both}
+.hero__glow{position:absolute;inset:14% 8%;border-radius:50%;background:#D8D2CA;filter:blur(70px);opacity:.6;z-index:-2}
+.moonrise{position:absolute;left:50%;top:50%;width:min(34vw,440px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFFFFF,#ECEDEF 60%,#DADDE1);box-shadow:0 30px 80px rgba(60,55,50,.12),0 0 0 22px rgba(255,255,255,.35),0 0 0 23px rgba(11,11,12,.08);translate:-50% -50%;z-index:-1;animation:moonup 2.4s .4s var(--ease) both}
 @keyframes moonup{from{transform:translateY(60%);opacity:0}to{transform:none;opacity:1}}
 .hero__img .float{transition:transform .9s var(--ease)}
-.scroll-hint{position:absolute;bottom:26px;left:50%;translate:-50% 0;font-size:13px;letter-spacing:.12em;color:rgba(237,235,230,.55);text-decoration:none}
+.scroll-hint{position:absolute;bottom:26px;left:50%;translate:-50% 0;font-size:13px;letter-spacing:.12em;color:rgba(11,11,12,.5);text-decoration:none}
 .band{background:var(--plum);text-transform:none;color:var(--cream);overflow:hidden;padding:22px 0;border-block:1px solid rgba(237,235,230,.12)}
 .band__track{display:flex;width:max-content;animation:marquee 38s linear infinite}
 .band:hover .band__track{animation-play-state:paused}
@@ -117,18 +114,23 @@ h2 em,h1 em{font-style:normal;font-weight:200;color:var(--accent)}
 .step p{color:var(--muted);margin-top:10px;max-width:38ch}
 /* colours */
 .colours{background:var(--cream);padding:140px 0;text-align:center}
-.stage{width:100%;max-width:760px;aspect-ratio:704/308;margin:50px auto 10px}
+.stage{width:100%;max-width:760px;aspect-ratio:740/330;margin:50px auto 10px}
 .stage img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 30px 40px rgba(11,11,12,.25));transition:opacity .45s,transform .6s var(--ease)}
 .stage img.swap{opacity:0;transform:translateY(12px) scale(.97)}
 .swatches{display:flex;justify-content:center;gap:18px;list-style:none;padding:0;margin-top:20px}
 .sw{width:52px;height:52px;border-radius:50%;border:2px solid transparent;background:var(--c);cursor:pointer;outline-offset:4px;box-shadow:inset 0 0 0 4px var(--cream);transition:transform .25s var(--ease),border-color .25s}
 .sw:hover{transform:translateY(-2px)}.sw[aria-pressed="true"]{border-color:var(--night)}
+.shapes{display:inline-flex;gap:6px;padding:6px;margin-top:34px;border-radius:999px;background:rgba(11,11,12,.05);border:1px solid rgba(11,11,12,.08)}
+.shape{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:132px;min-height:48px;padding:10px 22px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:600 15px/1 var(--sans);cursor:pointer;transition:background .3s var(--ease),box-shadow .3s}
+.shape small{font:400 12px/1 var(--sans);color:var(--muted)}
+.shape[aria-checked="true"]{background:#fff;box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 6px 18px rgba(20,18,16,.10)}
+.shape:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .sw-name{margin-top:16px;font:300 26px/1 var(--serif);min-height:28px}
 /* duo */
 .duo{background:var(--night);color:var(--cream);padding:140px 0}
 .duo__grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
 .duo__pair{position:relative;height:420px}
-.duo__pair img{position:absolute;width:78%;filter:drop-shadow(0 30px 40px rgba(0,0,0,.5));transition:transform .6s var(--ease)}
+.duo__pair img{position:absolute;width:78%;height:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.5));transition:transform .6s var(--ease)}
 .duo__pair img:first-child{top:10%;left:0;transform:rotate(-8deg)}
 .duo__pair img:last-child{bottom:8%;right:0;transform:rotate(6deg)}
 .duo__pair:hover img:first-child{transform:rotate(-10deg) translateY(-6px)}
@@ -162,6 +164,9 @@ footer{background:var(--night);color:rgba(237,235,230,.75);padding:80px 0 40px;f
  .cups__photo{position:relative;top:0}
  .hero{text-align:left}
  .duo__pair{height:300px}
+ .hero__img{width:74%;margin:0 auto;padding:26px 0;order:-1}
+ .hero__grid{gap:18px}
+ .hero{padding-top:110px}
  .cups,.colours,.duo,.faq{padding:96px 0}
 }
 @media (prefers-reduced-motion:reduce){
@@ -176,7 +181,7 @@ footer{background:var(--night);color:rgba(237,235,230,.75);padding:80px 0 40px;f
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav" id="nav">
  <div class="wrap">
-  <a class="nav__logo" href="#top" aria-label="Maison Mellow, back to top"><img src="img/symbol-cream.svg" alt="">Maison Mellow</a>
+  <a class="nav__logo" href="#top" aria-label="Maison Mellow, back to top"><img src="img/symbol-ink.svg" alt="">Maison Mellow</a>
   <ul class="nav__links">
    <li><a href="#cups">The mask</a></li>
    <li><a href="#colours">Colours</a></li>
@@ -191,21 +196,20 @@ footer{background:var(--night);color:rgba(237,235,230,.75);padding:80px 0 40px;f
  <div class="stars" aria-hidden="true"></div>
  <div class="wrap hero__grid">
   <div>
-   <div class="seal" id="seal"><svg class="moon" viewBox="0 0 256 256" aria-hidden="true"><circle cx="128" cy="128" r="108" fill="#EDEBE6"/><path class="lid" fill="#0B0B0C" d="M75.13 113.06A73.5 73.5 0 0 0 180.87 113.06A8.5 8.5 0 0 1 193.1 124.87A90.5 90.5 0 0 1 179.59 136.36L192.25 158.28A7.5 7.5 0 0 1 179.25 165.78L166.6 143.86A90.5 90.5 0 0 1 135.5 152.19L135.5 177.5A7.5 7.5 0 0 1 120.5 177.5L120.5 152.19A90.5 90.5 0 0 1 89.4 143.86L76.75 165.78A7.5 7.5 0 0 1 63.75 158.28L76.41 136.36A90.5 90.5 0 0 1 62.9 124.87A8.5 8.5 0 0 1 75.13 113.06Z"/></svg></div>
    <h1 class="blur-in" data-split>Deep-cup sleep mask for <em>lashes</em> and light sleepers</h1>
    <p class="hero__sub">Contoured eye cups 20 mm deep keep the fabric off your eyes and your lash lift, and block the light around your nose.</p>
    <p class="hero__fact">Duo of two masks · €34.95 · delivered in Belgium in 8–12 days</p>
    <div class="hero__cta">
-    <a class="btn btn--light" href="#duo">Order the duo <span class="arr" aria-hidden="true">→</span></a>
-    <a class="btn btn--line" href="#cups">See the eye cups</a>
+    <a class="btn btn--dark" href="#duo">Order the duo <span class="arr" aria-hidden="true">→</span></a>
+    <a class="btn btn--line btn--line-ink" href="#cups">See the eye cups</a>
    </div>
   </div>
-  <div class="hero__img"><div class="hero__glow"></div><div class="moonrise" aria-hidden="true"></div><div class="float" id="float"><img src="img/mask-douro-round.webp" width="704" height="308" alt="Maison Mellow contoured sleep mask in Douro, a deep wine red"></div></div>
+  <div class="hero__img"><div class="hero__glow"></div><div class="moonrise" aria-hidden="true"></div><div class="float" id="float"><img src="img/mask-douro-round.webp" width="740" height="330" alt="Maison Mellow contoured sleep mask in Douro, a deep wine red"></div></div>
  </div>
  <a class="scroll-hint" href="#cups">SCROLL</a>
 </section>
 
-<div class="band" aria-hidden="true"><div class="band__track"><span>20 mm deep eye cups</span><span>Room for your lashes</span><span>Four colours</span><span>Duo of two masks · €34.95</span><span>Delivered in Belgium</span><span>14 days to change your mind</span><span>20 mm deep eye cups</span><span>Room for your lashes</span><span>Four colours</span><span>Duo of two masks · €34.95</span><span>Delivered in Belgium</span><span>14 days to change your mind</span></div></div>
+<div class="band" aria-hidden="true"><div class="band__track"><span>20 mm deep eye cups</span><span>Room for your lashes</span><span>Two shapes · four colours</span><span>Duo of two masks · €34.95</span><span>Delivered in Belgium</span><span>14 days to change your mind</span><span>20 mm deep eye cups</span><span>Room for your lashes</span><span>Two shapes · four colours</span><span>Duo of two masks · €34.95</span><span>Delivered in Belgium</span><span>14 days to change your mind</span></div></div>
 <section class="cups" id="cups">
  <div class="wrap cups__grid">
   <div class="cups__photo"><img src="img/cups-20mm.jpg" width="800" height="800" alt="Inside of the mask, showing the two moulded eye cups 20 mm deep" loading="lazy"></div>
@@ -223,16 +227,20 @@ footer{background:var(--night);color:rgba(237,235,230,.75);padding:80px 0 40px;f
 
 <section class="colours" id="colours">
  <div class="wrap">
-  <h2 class="rise">Four colours for the <em>night</em>.</h2>
-  <p class="lede" style="margin-inline:auto">Pick two for your duo. Every mask has the same 20 mm cups and adjustable strap.</p>
-  <div class="stage"><img id="stage" src="img/mask-douro-round.webp" width="704" height="308" alt="Sleep mask in Douro" loading="lazy"></div>
+  <h2 class="rise">Two shapes, four <em>colours</em>.</h2>
+  <p class="lede" style="margin-inline:auto">Pick any two for your duo. Mix shapes and colours as you like.</p>
+  <div class="shapes" role="radiogroup" aria-label="Mask shape">
+   <button class="shape" role="radio" aria-checked="true" data-shape="round">Round<small>Soft oval edge</small></button>
+   <button class="shape" role="radio" aria-checked="false" data-shape="long">Wing<small>Tapered sides</small></button>
+  </div>
+  <div class="stage"><img id="stage" src="img/mask-douro-round.webp" width="740" height="330" alt="Round sleep mask in Douro" loading="lazy"></div>
   <ul class="swatches" aria-label="Mask colour">
-   <li><button class="sw" style="--c:#6B1F35" aria-pressed="true" data-img="img/mask-douro-round.webp" data-name="Douro">  <span class="sr">Douro</span></button></li>
-   <li><button class="sw" style="--c:#1E1E22" aria-pressed="false" data-img="img/mask-black-round.webp" data-name="Midnight black"><span class="sr">Midnight black</span></button></li>
-   <li><button class="sw" style="--c:#8A5A36" aria-pressed="false" data-img="img/mask-camel-round.webp" data-name="Camel"><span class="sr">Camel</span></button></li>
-   <li><button class="sw" style="--c:#C98593" aria-pressed="false" data-img="img/mask-pink-round.webp" data-name="Rose"><span class="sr">Rose</span></button></li>
+   <li><button class="sw" style="--c:#6B1F35" aria-pressed="true" data-c="douro" data-name="Douro">  <span class="sr">Douro</span></button></li>
+   <li><button class="sw" style="--c:#2A2A2C" aria-pressed="false" data-c="black" data-name="Midnight"><span class="sr">Midnight</span></button></li>
+   <li><button class="sw" style="--c:#8A5A36" aria-pressed="false" data-c="camel" data-name="Camel"><span class="sr">Camel</span></button></li>
+   <li><button class="sw" style="--c:#C98A98" aria-pressed="false" data-c="pink" data-name="Rose"><span class="sr">Rose</span></button></li>
   </ul>
-  <p class="sw-name" id="swname" aria-live="polite">Douro</p>
+  <p class="sw-name" id="swname" aria-live="polite">Round · Douro</p>
  </div>
 </section>
 
@@ -243,7 +251,7 @@ footer{background:var(--night);color:rgba(237,235,230,.75);padding:80px 0 40px;f
    <h2 class="rise">The duo. <em>One for home, one for away.</em></h2>
    <p class="price">€34.95 <small>incl. VAT, two masks</small></p>
    <ul class="incl">
-    <li>Two contoured masks in the colours you choose</li>
+    <li>Two contoured masks in the shapes and colours you choose</li>
     <li>Adjustable elastic strap</li>
     <li>Delivered in Belgium in 8–12 working days</li>
     <li>14 days to change your mind after delivery</li>
@@ -294,7 +302,12 @@ const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.tar
 document.querySelectorAll('.rise').forEach(s=>io2.observe(s));
 // colour swatches swap the picture
 const stage=document.getElementById('stage'),nm=document.getElementById('swname');
-document.querySelectorAll('.sw').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.sw').forEach(x=>x.setAttribute('aria-pressed',x===b));stage.classList.add('swap');setTimeout(()=>{stage.src=b.dataset.img;stage.alt='Sleep mask in '+b.dataset.name;nm.textContent=b.dataset.name;stage.classList.remove('swap')},300)}));
+let pick={shape:'round',c:'douro',name:'Douro'};
+const show=()=>{stage.classList.add('swap');setTimeout(()=>{const sh=pick.shape==='round'?'Round':'Wing';stage.src=`img/mask-${pick.c}-${pick.shape}.webp`;stage.alt=`${sh} sleep mask in ${pick.name}`;nm.textContent=`${sh} · ${pick.name}`;stage.classList.remove('swap')},300)};
+document.querySelectorAll('.sw').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.sw').forEach(x=>x.setAttribute('aria-pressed',x===b));pick.c=b.dataset.c;pick.name=b.dataset.name;show()}));
+document.querySelectorAll('.shape').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.shape').forEach(x=>x.setAttribute('aria-checked',x===b));pick.shape=b.dataset.shape;show()}));
+// preload the other shape so switching is instant
+['douro','black','camel','pink'].forEach(c=>['round','long'].forEach(s=>{const i=new Image();i.src=`img/mask-${c}-${s}.webp`}));
 document.getElementById('y').textContent=new Date().getFullYear();
 // h2: split into letters (words kept whole) and reveal once
 document.querySelectorAll('h2.rise').forEach(h=>{h.classList.replace('rise','split');let c=0;const walk=n=>[...n.childNodes].forEach(k=>{if(k.nodeType===3){const f=document.createDocumentFragment();k.textContent.split(/(\s+)/).forEach(t=>{if(!t.trim()){f.append(t);return}const wd=document.createElement('span');wd.className='wd';[...t].forEach(ch=>{const s=document.createElement('span');s.className='ch';s.style.setProperty('--c',c++);s.textContent=ch;wd.append(s)});f.append(wd)});k.replaceWith(f)}else walk(k)});walk(h);h.setAttribute('aria-label',h.textContent);io2.observe(h)});
@@ -307,7 +320,6 @@ if(matchMedia('(pointer:fine) and (prefers-reduced-motion:no-preference)').match
  const ok=!matchMedia('(prefers-reduced-motion: reduce)').matches&&!!document.createElement('canvas').getContext('webgl2');
  if(!ok)return;
  const go=async()=>{
-  try{const m=await import('./js/liquid-logo.js');const el=document.getElementById('seal');await m.mount(el,'img/symbol-black.svg',0.6);el.classList.add('is-metal')}catch(e){}
   try{const g=await import('./js/hero-gradient.js');const bg=document.getElementById('hero-bg');g.mount(bg,0.12);setTimeout(()=>bg.classList.add('is-live'),300)}catch(e){}
  };
  if(document.readyState==='complete')setTimeout(go,200);else addEventListener('load',()=>setTimeout(go,200));
