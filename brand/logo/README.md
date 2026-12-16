@@ -17,7 +17,7 @@ A full moon that has closed its eye: night, rest and lashes in one calm shape.
 | Name | HEX | RGB | CMYK (approx.) | Use |
 |---|---|---|---|---|
 | Plum | `#4A2C40` | 74 44 64 | 45 80 40 50 | Logo, text, dark backgrounds |
-| Moon-milk | `#F3ECE1` | 243 236 225 | 3 5 10 0 | Light backgrounds, logo on navy |
+| Moon-milk | `#F3ECE1` | 243 236 225 | 3 5 10 0 | Light backgrounds, logo on plum |
 | Soft gold | `#B8925A` | 184 146 90 | 25 40 70 10 | Small accents only (never the logo) |
 
 CMYK values are approximate – ask the printer for a proof or their nearest Pantone match.
